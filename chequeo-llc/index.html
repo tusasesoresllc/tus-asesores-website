@@ -13,18 +13,7 @@
     <link rel="stylesheet" href="/css/home.css?v=25">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" integrity="sha384-5e2ESR8Ycmos6g3gAKr1Jvwye8sW4U1u/cAKulfVJnkakCcMqhOudbtPnvJ+nbv7" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="icon" type="image/png" href="/img/Isotipo Principal.png">
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2065949323809830');
-    fbq('track', 'PageView');
-    </script>
+    <script src="/js/consent.js?v=1"></script>
 </head>
 <body class="home interna">
     <header id="menu" class="navbar">
@@ -67,7 +56,7 @@
             </div>
             <form name="chequeo-resultado" data-netlify="true" netlify-honeypot="empresa" hidden>
                 <input name="nombre"><input name="whatsapp"><input name="email"><input name="necesidad"><input name="empresa">
-                <input name="tipo"><input name="residencia"><input name="eci"><input name="nivel"><textarea name="hallazgos"></textarea><textarea name="respuestas"></textarea>
+                <input name="acepta_privacidad"><input name="acepta_novedades"><input name="tipo"><input name="residencia"><input name="eci"><input name="nivel"><textarea name="hallazgos"></textarea><textarea name="respuestas"></textarea>
             </form>
             <p class="cq-aviso">Este chequeo es orientativo y no sustituye una revisión profesional de tu caso.</p>
         </div>
@@ -148,16 +137,16 @@
       function contacto() {
         var g = {}; try { g = JSON.parse(sessionStorage.getItem('cqContacto') || '{}'); } catch (e) {}
         caja.innerHTML = '<h3>¡Listo! ¿A nombre de quién preparamos tu resultado?</h3><p class="cq-sub">Un asesor podrá revisarlo contigo por WhatsApp si lo necesitas.</p>' +
-          '<form class="cq-form"><input name="nombre" placeholder="Tu nombre" required autocomplete="name"><div class="tel-pais"><select name="codigo_pais" required aria-label="Código de país"><option value="" disabled selected>País</option><option value="+58">Venezuela (+58)</option><option value="+57">Colombia (+57)</option><option value="+52">México (+52)</option><option value="+34">España (+34)</option><option value="+1">EE.UU. / Canadá (+1)</option><option value="+54">Argentina (+54)</option><option value="+56">Chile (+56)</option><option value="+51">Perú (+51)</option><option value="+593">Ecuador (+593)</option><option value="+507">Panamá (+507)</option><option value="+1 809">Rep. Dominicana (+1 809)</option><option value="+506">Costa Rica (+506)</option><option value="+502">Guatemala (+502)</option><option value="+598">Uruguay (+598)</option><option value="+595">Paraguay (+595)</option><option value="+591">Bolivia (+591)</option><option value="otro">Otro país</option></select><input type="tel" name="whatsapp" placeholder="N.º de WhatsApp" required autocomplete="tel-national" inputmode="tel"></div><input name="email" type="email" placeholder="Tu correo" required autocomplete="email"><button type="submit" class="btn btn-principal">Ver mi resultado</button></form>';
+          '<form class="cq-form"><input name="nombre" placeholder="Tu nombre" required autocomplete="name"><div class="tel-pais"><select name="codigo_pais" required aria-label="Código de país"><option value="" disabled selected>País</option><option value="+58">Venezuela (+58)</option><option value="+57">Colombia (+57)</option><option value="+52">México (+52)</option><option value="+34">España (+34)</option><option value="+1">EE.UU. / Canadá (+1)</option><option value="+54">Argentina (+54)</option><option value="+56">Chile (+56)</option><option value="+51">Perú (+51)</option><option value="+593">Ecuador (+593)</option><option value="+507">Panamá (+507)</option><option value="+1 809">Rep. Dominicana (+1 809)</option><option value="+506">Costa Rica (+506)</option><option value="+502">Guatemala (+502)</option><option value="+598">Uruguay (+598)</option><option value="+595">Paraguay (+595)</option><option value="+591">Bolivia (+591)</option><option value="otro">Otro país</option></select><input type="tel" name="whatsapp" placeholder="N.º de WhatsApp" required autocomplete="tel-national" inputmode="tel"></div><input name="email" type="email" placeholder="Tu correo" required autocomplete="email"><label class="f-consent"><input type="checkbox" name="acepta_privacidad" value="si" required> <span>Acepto la <a href="/privacidad/" target="_blank" rel="noopener">Política de privacidad</a> y que me contacten sobre mi solicitud.</span></label><label class="f-consent"><input type="checkbox" name="acepta_novedades" value="si"> <span>Quiero recibir fechas límite y novedades por WhatsApp o correo (opcional).</span></label><button type="submit" class="btn btn-principal">Ver mi resultado</button></form>';
         var f = caja.querySelector('form');
         f.nombre.value = g.nombre || ''; f.whatsapp.value = g.whatsapp || ''; f.email.value = g.email || ''; if (g.codigo) f.codigo_pais.value = g.codigo;
-        f.addEventListener('submit', function (e) { e.preventDefault(); C = { nombre: f.nombre.value, whatsapp: (f.codigo_pais.value === 'otro' ? '(otro país) ' : f.codigo_pais.value + ' ') + f.whatsapp.value, email: f.email.value, necesidad: g.necesidad || '' }; pintar(); });
+        f.addEventListener('submit', function (e) { e.preventDefault(); C = { acepta_privacidad: f.acepta_privacidad.checked ? 'si' : 'no', acepta_novedades: f.acepta_novedades.checked ? 'si' : 'no', nombre: f.nombre.value, whatsapp: (f.codigo_pais.value === 'otro' ? '(otro país) ' : f.codigo_pais.value + ' ') + f.whatsapp.value, email: f.email.value, necesidad: g.necesidad || '' }; pintar(); });
         caja.classList.remove('cq-anim'); void caja.offsetWidth; caja.classList.add('cq-anim');
       }
       function enviar(nivel, hall) {
         var tipos = { smllc: 'LLC de un dueño', mmllc: 'LLC con socios', corp: 'Corporación', ninguna: 'Todavía no tiene empresa' };
         var d = {
-          'form-name': 'chequeo-resultado', nombre: C.nombre, whatsapp: C.whatsapp, email: C.email, necesidad: C.necesidad,
+          'form-name': 'chequeo-resultado', acepta_privacidad: C.acepta_privacidad, acepta_novedades: C.acepta_novedades, nombre: C.nombre, whatsapp: C.whatsapp, email: C.email, necesidad: C.necesidad,
           tipo: tipos[R.tipo] || '', residencia: R.res === 'ext' ? 'Vive fuera de EE.UU.' : (R.res === 'usa' ? 'Vive en EE.UU.' : ''),
           eci: R.res === 'ext' ? (eci() ? 'SÍ: posible ECI' : 'No hay señales de ECI') : 'No aplica',
           nivel: nivel,
@@ -240,6 +229,7 @@
         </div>
         <div class="footer-bottom">
             <p>&copy; 2026 Tus Asesores, LLC. Todos los derechos reservados.</p>
+            <p class="footer-legal"><a href="/privacidad/">Política de privacidad</a>·<a href="/terminos/">Términos de uso</a>·<a href="#" data-cookies>Preferencias de cookies</a></p>
         </div>
     </footer>
 
