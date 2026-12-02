@@ -299,6 +299,9 @@ ul {
 .btn-contacto {
     display: block;
     width: max-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: center;
     margin: 20px auto 0;
     background-color: var(--naranja);
     color: var(--negro);
